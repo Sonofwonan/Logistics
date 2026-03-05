@@ -38,23 +38,23 @@
   --card: 0 0% 100%;
   --card-foreground: 222 47% 11%;
   
-  /* Modern DHL Yellow/Gold + FedEx Purple/Blue Hybrid Palette */
-  --primary: 48 100% 50%; /* Vibrant Gold */
-  --primary-foreground: 222 47% 11%;
+  /* Professional "Veritas" Deep Navy & Slate Palette */
+  --primary: 222 47% 11%; /* Deep Navy */
+  --primary-foreground: 0 0% 100%;
   
-  --secondary: 262 83% 58%; /* Professional Purple */
+  --secondary: 221 83% 53%; /* Trust Blue */
   --secondary-foreground: 0 0% 100%;
   
   --muted: 210 40% 96%;
   --muted-foreground: 215 16% 47%;
   
-  --accent: 48 100% 90%;
+  --accent: 221 83% 95%;
   --accent-foreground: 222 47% 11%;
   
   --border: 214 32% 91%;
   --input: 214 32% 91%;
-  --ring: 48 100% 50%;
-  --radius: 0.75rem;
+  --ring: 222 47% 11%;
+  --radius: 0.5rem;
 }
 
 .dark {

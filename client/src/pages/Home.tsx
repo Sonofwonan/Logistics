@@ -35,8 +35,8 @@ export default function Home() {
           <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center shadow-lg shadow-primary/20">
             <Package className="w-6 h-6 text-primary-foreground" />
           </div>
-          <span className="text-2xl font-display font-black tracking-tighter italic uppercase text-foreground">
-            Swift<span className="text-secondary">Logistics</span>
+          <span className="text-2xl font-display font-black tracking-tighter uppercase text-foreground">
+            Veritas<span className="text-secondary">Logistics</span>
           </span>
         </div>
         
