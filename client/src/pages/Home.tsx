@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useLocation, Link } from "wouter";
 import { 
   Search, 
   Package, 
@@ -24,6 +25,14 @@ import package3d from "../assets/images/package-3d.png";
 
 export default function Home() {
   const [trackingId, setTrackingId] = useState("");
+  const [, setLocation] = useLocation();
+
+  const handleTrack = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (trackingId.trim()) {
+      setLocation(`/track/${trackingId}`);
+    }
+  };
 
   return (
     <div className="min-h-screen bg-muted/30 font-sans">
@@ -39,9 +48,9 @@ export default function Home() {
         </div>
         
         <div className="hidden md:flex items-center gap-8 font-medium text-sm">
-          <a href="#" className="text-foreground hover:text-secondary transition-colors">Shipping</a>
+          <Link href="/new-shipment"><a className="text-foreground hover:text-secondary transition-colors">Shipping</a></Link>
           <a href="#" className="text-foreground hover:text-secondary transition-colors">Tracking</a>
-          <a href="#" className="text-foreground hover:text-secondary transition-colors">Locations</a>
+          <Link href="/locations"><a className="text-foreground hover:text-secondary transition-colors">Locations</a></Link>
           <a href="#" className="text-foreground hover:text-secondary transition-colors">Support</a>
         </div>
 
@@ -50,10 +59,12 @@ export default function Home() {
             <Bell className="w-5 h-5" />
           </button>
           <div className="h-6 w-[1px] bg-border mx-2" />
-          <button className="flex items-center gap-2 font-bold text-sm bg-secondary text-white px-4 py-2 rounded-full hover:shadow-lg hover:shadow-secondary/20 transition-all">
-            <User className="w-4 h-4" />
-            Sign In
-          </button>
+          <Link href="/dashboard">
+            <a className="flex items-center gap-2 font-bold text-sm bg-secondary text-white px-4 py-2 rounded-full hover:shadow-lg hover:shadow-secondary/20 transition-all">
+              <User className="w-4 h-4" />
+              Sign In
+            </a>
+          </Link>
         </div>
       </nav>
 
@@ -87,22 +98,26 @@ export default function Home() {
               className="relative group max-w-lg"
             >
               <div className="absolute -inset-1 bg-gradient-to-r from-primary to-secondary rounded-2xl blur opacity-25 group-focus-within:opacity-50 transition duration-1000"></div>
-              <div className="relative flex bg-white rounded-xl shadow-xl overflow-hidden border border-border">
+              <form onSubmit={handleTrack} className="relative flex bg-white rounded-xl shadow-xl overflow-hidden border border-border">
                 <div className="flex-1 relative flex items-center">
                   <Search className="absolute left-4 w-5 h-5 text-muted-foreground" />
                   <input 
                     type="text"
-                    placeholder="Enter Tracking Number..."
-                    className="w-full pl-12 pr-4 py-5 font-medium outline-none text-foreground placeholder:text-muted-foreground"
+                    placeholder="Try VT-84729105 or VT-11223344"
+                    className="w-full pl-12 pr-4 py-5 font-medium outline-none text-foreground placeholder:text-muted-foreground bg-transparent"
                     value={trackingId}
                     onChange={(e) => setTrackingId(e.target.value)}
                   />
                 </div>
-                <button className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-5 font-black uppercase tracking-tighter flex items-center gap-2 transition-all">
+                <button 
+                  type="submit"
+                  disabled={!trackingId.trim()}
+                  className="bg-primary hover:bg-primary/90 disabled:opacity-50 disabled:hover:bg-primary text-primary-foreground px-8 py-5 font-black uppercase tracking-tighter flex items-center gap-2 transition-all cursor-pointer disabled:cursor-not-allowed"
+                >
                   Track
                   <ArrowRight className="w-5 h-5" />
                 </button>
-              </div>
+              </form>
             </motion.div>
 
             {/* Quick Stats */}
